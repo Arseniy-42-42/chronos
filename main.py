@@ -1,4 +1,6 @@
 
+"""Графическое приложение Chronos: таймер и секундомер."""
+
 import tkinter as tk
 from tkinter import ttk, messagebox
 import time
@@ -8,6 +10,7 @@ class ChronosApp:
     """Приложение для работы с таймером и секундомером."""
 
     def __init__(self, root):
+        """Инициализация окна и компонентов приложения."""
         self.root = root
         self.root.title("Chronos — Таймер и секундомер")
         self.root.geometry("650x550")
@@ -285,6 +288,7 @@ class ChronosApp:
         """Запуск или продолжение секундомера."""
 
         if not self.stopwatch_running:
+            # Монотонный счётчик обеспечивает точное измерение интервала.
             self.stopwatch_start_time = time.perf_counter()
             self.stopwatch_running = True
             self.update_stopwatch()
@@ -329,6 +333,7 @@ class ChronosApp:
         if not self.stopwatch_running:
             return
 
+        # Учитываем время текущего запуска и ранее сохранённое время.
         elapsed = (
             self.stopwatch_elapsed
             + time.perf_counter()
@@ -350,6 +355,7 @@ class ChronosApp:
         if not self.stopwatch_running:
             return
 
+        # Учитываем время текущего запуска и ранее сохранённое время.
         elapsed = (
             self.stopwatch_elapsed
             + time.perf_counter()
@@ -479,6 +485,7 @@ class ChronosApp:
             minutes = int(self.minutes.get())
             seconds = int(self.seconds.get())
 
+            # Проверяем допустимые диапазоны часов, минут и секунд.
             if (
                 hours < 0
                 or minutes < 0 or minutes > 59
@@ -522,6 +529,7 @@ class ChronosApp:
             if self.timer_remaining is None:
                 return
 
+        # Фиксируем момент окончания, не накапливая задержки обновления.
         self.timer_deadline = (
             time.perf_counter() + self.timer_remaining
         )
@@ -546,6 +554,7 @@ class ChronosApp:
                 )
                 self.timer_after_id = None
 
+            # Округляем вверх, чтобы остаток секунды не отображался как ноль.
             total = int(self.timer_remaining + 0.999)
             self.timer_display.config(
                 text=f"{total // 3600:02d}:"
@@ -564,6 +573,7 @@ class ChronosApp:
             minutes = int(self.minutes.get())
             seconds = int(self.seconds.get())
 
+            # Проверяем допустимые диапазоны часов, минут и секунд.
             if (
                 hours < 0
                 or minutes < 0 or minutes > 59
@@ -591,6 +601,7 @@ class ChronosApp:
             self.timer_deadline - time.perf_counter()
         )
 
+        # Округляем вверх для корректного отображения оставшихся секунд.
         total = int(self.timer_remaining + 0.999)
 
         hours = total // 3600
